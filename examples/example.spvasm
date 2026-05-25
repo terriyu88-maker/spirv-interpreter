@@ -1,0 +1,72 @@
+; 示例 SPIR-V 着色器 - 简单的顶点着色器
+; 演示 SPIR-V 解释器的功能
+
+OpCapability Shader
+OpMemoryModel Logical Simple
+OpEntryPoint Vertex %main "main" %outColor %inPosition
+OpSource GLSL 450
+
+; 装饰器
+OpName %outColor "outColor"
+OpName %inPosition "inPosition"
+OpName %main "main"
+OpName %v "v"
+OpDecorate %outColor Location 0
+OpDecorate %inPosition Location 0
+
+; 类型定义
+%void = OpTypeVoid
+%float = OpTypeFloat 32
+%v4float = OpTypeVector %float 4
+%mat4 = OpTypeMatrix %v4float 4
+%uint = OpTypeInt 32 0
+%int = OpTypeInt 32 1
+
+; 函数类型
+%void_fn = OpTypeFunction %void
+
+; 常量
+%float_0 = OpConstant %float 0.0
+%float_1 = OpConstant %float 1.0
+%float_2 = OpConstant %float 2.0
+
+; 统一常量 (MVP 矩阵)
+%MVP = OpVariable %mat4 Uniform
+
+; 输入输出变量
+%inPosition = OpVariable %v4float Input
+%outColor = OpVariable %v4float Output
+
+; 主函数
+%main = OpFunction %void None %void_fn
+%label = OpLabel
+%v = OpVariable %v4float Function
+
+; 读取输入位置
+%pos = OpLoad %v4float %inPosition
+
+; 简单的变换：将位置乘以 2
+%v2 = OpFMul %v4float %pos %float_2
+
+; 存储到输出颜色
+OpStore %outColor %v2
+
+; 返回
+OpReturn
+OpFunctionEnd
+
+; 辅助函数 - 计算光照
+%lighting_fn = OpTypeFunction %v4float %v4float
+%lighting = OpFunction %v4float None %lighting_fn %light_input
+%light_param = OpFunctionParameter %v4float
+%light_label = OpLabel
+%light_result = OpVariable %v4float Function
+
+; 简单的漫反射计算
+%light_loaded = OpLoad %v4float %light_param
+%ambient = OpFMul %v4float %light_loaded %float_0
+OpStore %light_result %ambient
+
+%light_return = OpLoad %v4float %light_result
+OpReturnValue %light_return
+OpFunctionEnd

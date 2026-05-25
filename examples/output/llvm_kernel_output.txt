@@ -1,0 +1,333 @@
+================================================================================
+SPIR-V Module Semantic Explanation
+================================================================================
+
+Detected Format: llvm-spirv
+Instruction Count: 46
+
+[Module Overview]
+  Capabilities: Addresses, Linkage, Kernel, Int64, Int8, Float16
+  Memory Model: Physical64 OpenCL
+
+[Type Definitions]
+  %10 (%10): Pointer type, storage class: Input memory (shader input)
+      - pointee_type: %9
+      - storage_class: Input
+  %11 (%11): Void type, for functions with no return value
+  %12 (%12): Unsigned8-bit integer type
+      - signed: 0
+      - width: 8
+  %13 (%13): Pointer type, storage class: Cross-workgroup shared
+      - pointee_type: %12
+      - storage_class: CrossWorkgroup
+  %14 (%14): 16-bit floating-point type
+      - width: 16
+  %15 (%15): Pointer type, storage class: Cross-workgroup shared
+      - pointee_type: %14
+      - storage_class: CrossWorkgroup
+  %16 (%16): Function type, return type: %11, param count: 3
+      - param_count: 3
+      - return_type: %11
+  %8 (%8): Unsigned64-bit integer type
+      - signed: 0
+      - width: 64
+  %9 (%9): 3-dimension vector type, element type: %8
+      - component_type: %8
+      - count: 3
+
+[Constant Definitions]
+  %17 (%17) = %32
+
+[Variable Definitions]
+  %2 (%2): Variable, storage class: Input memory (shader input)
+      - Type: %10
+
+[Function Definitions]
+  %1 (%1): Function
+      - Return Type: %11
+
+[Instruction Details]
+  Line 5: OpCapability
+    Semantics: Declares required capabilities
+    Operands:
+      [0] Addresses - Identifier: Addresses
+
+  Line 6: OpCapability
+    Semantics: Declares required capabilities
+    Operands:
+      [0] Linkage - Identifier: Linkage
+
+  Line 7: OpCapability
+    Semantics: Declares required capabilities
+    Operands:
+      [0] Kernel - Execution model: OpenCL Kernel
+
+  Line 8: OpCapability
+    Semantics: Declares required capabilities
+    Operands:
+      [0] Int64 - Identifier: Int64
+
+  Line 9: OpCapability
+    Semantics: Declares required capabilities
+    Operands:
+      [0] Int8 - Identifier: Int8
+
+  Line 10: OpCapability
+    Semantics: Declares required capabilities
+    Operands:
+      [0] Float16 - Identifier: Float16
+
+  Line 11: OpMemoryModel
+    Semantics: Defines memory model
+    Operands:
+      [0] Physical64 - Identifier: Physical64
+      [1] OpenCL - Identifier: OpenCL
+
+  Line 12: OpEntryPoint
+    Semantics: Entry point declaration
+    Operands:
+      [0] Kernel - Execution model: OpenCL Kernel
+      [1] %1 - Function reference: %1
+      [2] decorate_saturated_conversion_half_to_char - Identifier: decorate_saturated_conversion_half_to_char
+      [3] %2 - Variable reference: %2
+
+  Line 13: OpName
+    Semantics: Assigns debug name to an ID
+    Operands:
+      [0] %3 - ID reference: res
+      [1] res - Identifier: res
+
+  Line 14: OpName
+    Semantics: Assigns debug name to an ID
+    Operands:
+      [0] %4 - ID reference: lhs
+      [1] lhs - Identifier: lhs
+
+  Line 15: OpName
+    Semantics: Assigns debug name to an ID
+    Operands:
+      [0] %5 - ID reference: rhs
+      [1] rhs - Identifier: rhs
+
+  Line 16: OpName
+    Semantics: Assigns debug name to an ID
+    Operands:
+      [0] %6 - ID reference: entry
+      [1] entry - Identifier: entry
+
+  Line 17: OpDecorate
+    Semantics: Decoration
+    Operands:
+      [0] %2 - Variable reference: %2
+      [1] BuiltIn - Identifier: BuiltIn
+      [2] GlobalInvocationId - Identifier: GlobalInvocationId
+
+  Line 18: OpDecorate
+    Semantics: Decoration
+    Operands:
+      [0] %2 - Variable reference: %2
+      [1] Constant - Identifier: Constant
+
+  Line 19: OpDecorate
+    Semantics: Decoration
+    Operands:
+      [0] %2 - Variable reference: %2
+      [1] LinkageAttributes - Identifier: LinkageAttributes
+      [2] Import - Identifier: Import
+      [3] __spirv_GlobalInvocationId - Identifier: __spirv_GlobalInvocationId
+
+  Line 20: OpDecorate
+    Semantics: Decoration
+    Operands:
+      [0] %7 - ID reference: %7
+      [1] SaturatedConversion - Identifier: SaturatedConversion
+
+  Line 21: %8 (%8) = OpTypeInt
+    Semantics: Defines integer type
+    Operands:
+      [0] 64 - Integer value
+      [1] 0 - Identifier: 0
+
+  Line 22: %9 (%9) = OpTypeVector
+    Semantics: Defines vector type
+    Operands:
+      [0] %8 - Type reference: %8
+      [1] 3 - Integer value
+
+  Line 23: %10 (%10) = OpTypePointer
+    Semantics: Defines pointer type
+    Operands:
+      [0] Input - Storage class: Input memory (shader input)
+      [1] %9 - Type reference: %9
+
+  Line 24: %11 (%11) = OpTypeVoid
+    Semantics: Defines void type
+
+  Line 25: %12 (%12) = OpTypeInt
+    Semantics: Defines integer type
+    Operands:
+      [0] 8 - Integer value
+      [1] 0 - Identifier: 0
+
+  Line 26: %13 (%13) = OpTypePointer
+    Semantics: Defines pointer type
+    Operands:
+      [0] CrossWorkgroup - Storage class: Cross-workgroup shared
+      [1] %12 - Type reference: %12
+
+  Line 27: %14 (%14) = OpTypeFloat
+    Semantics: Defines floating-point type
+    Operands:
+      [0] 16 - Integer value
+
+  Line 28: %15 (%15) = OpTypePointer
+    Semantics: Defines pointer type
+    Operands:
+      [0] CrossWorkgroup - Storage class: Cross-workgroup shared
+      [1] %14 - Type reference: %14
+
+  Line 29: %16 (%16) = OpTypeFunction
+    Semantics: Defines function type
+    Operands:
+      [0] %11 - Type reference: %11
+      [1] %13 - Type reference: %13
+      [2] %15 - Type reference: %15
+      [3] %15 - Type reference: %15
+
+  Line 30: %17 (%17) = OpConstant
+    Semantics: Defines constant
+    Operands:
+      [0] %8 - Type reference: %8
+      [1] %32 - ID reference: %32
+      [2] %0 - ID reference: %0
+
+  Line 31: %2 (%2) = OpVariable
+    Semantics: Declares variable
+    Operands:
+      [0] %10 - Type reference: %10
+      [1] Input - Storage class: Input memory (shader input)
+
+  Line 32: %1 (%1) = OpFunction
+    Semantics: Function definition start
+    Operands:
+      [0] %11 - Type reference: %11
+      [1] None - Identifier: None
+      [2] %16 - Type reference: %16
+
+  Line 33: %3 (res (%3)) = OpFunctionParameter
+    Semantics: Function parameter declaration
+    Operands:
+      [0] %13 - Type reference: %13
+
+  Line 34: %4 (lhs (%4)) = OpFunctionParameter
+    Semantics: Function parameter declaration
+    Operands:
+      [0] %15 - Type reference: %15
+
+  Line 35: %5 (rhs (%5)) = OpFunctionParameter
+    Semantics: Function parameter declaration
+    Operands:
+      [0] %15 - Type reference: %15
+
+  Line 36: %6 (entry (%6)) = OpLabel
+    Semantics: Basic block label
+
+  Line 37: %18 (%18) = OpLoad
+    Semantics: Loads from memory
+    Operands:
+      [0] %9 - Type reference: %9
+      [1] %2 - Variable reference: %2
+
+  Line 38: %19 (%19) = OpCompositeExtract
+    Semantics: Composite extract
+    Operands:
+      [0] %8 - Type reference: %8
+      [1] %18 - ID reference: %18
+      [2] %0 - ID reference: %0
+
+  Line 39: %20 (%20) = OpShiftLeftLogical
+    Semantics: Logical left shift
+    Operands:
+      [0] %8 - Type reference: %8
+      [1] %19 - ID reference: %19
+      [2] %17 - ID reference: %17
+
+  Line 40: %21 (%21) = OpShiftRightArithmetic
+    Semantics: Arithmetic right shift
+    Operands:
+      [0] %8 - Type reference: %8
+      [1] %20 - ID reference: %20
+      [2] %17 - ID reference: %17
+
+  Line 41: %22 (%22) = OpInBoundsPtrAccessChain
+    Semantics: Computes in-bounds pointer access chain
+    Operands:
+      [0] %15 - Type reference: %15
+      [1] %4 - ID reference: lhs
+      [2] %21 - ID reference: %21
+
+  Line 42: %23 (%23) = OpLoad
+    Semantics: Loads from memory
+    Operands:
+      [0] %14 - Type reference: %14
+      [1] %22 - ID reference: %22
+      [2] Aligned - Identifier: Aligned
+      [3] %2 - Variable reference: %2
+
+  Line 43: %24 (%24) = OpInBoundsPtrAccessChain
+    Semantics: Computes in-bounds pointer access chain
+    Operands:
+      [0] %15 - Type reference: %15
+      [1] %5 - ID reference: rhs
+      [2] %21 - ID reference: %21
+
+  Line 44: %25 (%25) = OpLoad
+    Semantics: Loads from memory
+    Operands:
+      [0] %14 - Type reference: %14
+      [1] %24 - ID reference: %24
+      [2] Aligned - Identifier: Aligned
+      [3] %2 - Variable reference: %2
+
+  Line 45: %26 (%26) = OpFMul
+    Semantics: Floating-point multiplication
+    Operands:
+      [0] %14 - Type reference: %14
+      [1] %23 - ID reference: %23
+      [2] %25 - ID reference: %25
+
+  Line 46: %7 (%7) = OpConvertFToS
+    Semantics: Float to signed int
+    Operands:
+      [0] %12 - Type reference: %12
+      [1] %26 - ID reference: %26
+
+  Line 47: %27 (%27) = OpInBoundsPtrAccessChain
+    Semantics: Computes in-bounds pointer access chain
+    Operands:
+      [0] %13 - Type reference: %13
+      [1] %3 - ID reference: res
+      [2] %21 - ID reference: %21
+
+  Line 48: OpStore
+    Semantics: Stores to memory
+    Operands:
+      [0] %27 - ID reference: %27
+      [1] %7 - ID reference: %7
+
+  Line 49: OpReturn
+    Semantics: Returns from function
+
+  Line 50: OpFunctionEnd
+    Semantics: Function definition end
+
+
+[Module Analysis]
+  Shader Type: OpenCL Kernel
+  Main Features: Floating-point arithmetic, Memory read, Memory write, Pointer arithmetic, Saturated conversion, Type conversion, Vector operations
+  Resources Used: Built-in variable (GlobalInvocationId), Input variable
+  Data Types: Half-precision float (F16), Integer, Vector
+  Entry Point: decorate_saturated_conversion_half_to_char
+
+  Description: This is a OpenCL Kernel, performing saturated conversion operations, including memory read/write operations.
+

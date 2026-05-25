@@ -1,0 +1,305 @@
+================================================================================
+SPIR-V Module Semantic Explanation
+================================================================================
+
+Detected Format: spirv-tools
+Instruction Count: 42
+
+[Module Overview]
+  Capabilities: Shader
+  Memory Model: Logical Simple
+
+[Type Definitions]
+  %float (%float): 32-bit floating-point type
+      - width: 32
+  %int (%int): Signed32-bit integer type
+      - signed: 1
+      - width: 32
+  %lighting_fn (%lighting_fn): Function type, return type: %v4float, param count: 1
+      - param_count: 1
+      - return_type: %v4float
+  %mat4 (%mat4): Defines matrix type
+  %uint (%uint): Unsigned32-bit integer type
+      - signed: 0
+      - width: 32
+  %v4float (%v4float): 4-dimension vector type, element type: %float
+      - component_type: %float
+      - count: 4
+  %void (%void): Void type, for functions with no return value
+  %void_fn (%void_fn): Function type, return type: %void, param count: 0
+      - param_count: 0
+      - return_type: %void
+
+[Constant Definitions]
+  %float_0 (%float_0) = 0.000000
+  %float_1 (%float_1) = 1.000000
+  %float_2 (%float_2) = 2.000000
+
+[Variable Definitions]
+  %MVP (%MVP): Variable, storage class: Uniform memory (GPU read-only)
+      - Type: %mat4
+  %inPosition (inPosition): Variable, storage class: Input memory (shader input)
+      - Type: %v4float
+  %light_result (%light_result): Variable, storage class: Function-local variable
+      - Type: %v4float
+  %outColor (outColor): Variable, storage class: Output memory (shader output)
+      - Type: %v4float
+  %v (v): Variable, storage class: Function-local variable
+      - Type: %v4float
+
+[Function Definitions]
+  %main (main): Function
+      - Return Type: %void
+  %lighting (%lighting): Function
+      - Return Type: %v4float
+
+[Instruction Details]
+  Line 4: OpCapability
+    Semantics: Declares required capabilities
+    Operands:
+      [0] Shader - Identifier: Shader
+
+  Line 5: OpMemoryModel
+    Semantics: Defines memory model
+    Operands:
+      [0] Logical - Identifier: Logical
+      [1] Simple - Identifier: Simple
+
+  Line 6: OpEntryPoint
+    Semantics: Entry point declaration
+    Operands:
+      [0] Vertex - Execution model: Vertex Shader
+      [1] %main - Function reference: main
+      [2] main - Identifier: main
+      [3] %outColor - Variable reference: outColor
+      [4] %inPosition - Variable reference: inPosition
+
+  Line 7: OpSource
+    Semantics: Specifies source language
+    Operands:
+      [0] GLSL - Identifier: GLSL
+      [1] 450 - Integer value
+
+  Line 10: OpName
+    Semantics: Assigns debug name to an ID
+    Operands:
+      [0] %outColor - Variable reference: outColor
+      [1] outColor - Identifier: outColor
+
+  Line 11: OpName
+    Semantics: Assigns debug name to an ID
+    Operands:
+      [0] %inPosition - Variable reference: inPosition
+      [1] inPosition - Identifier: inPosition
+
+  Line 12: OpName
+    Semantics: Assigns debug name to an ID
+    Operands:
+      [0] %main - Function reference: main
+      [1] main - Identifier: main
+
+  Line 13: OpName
+    Semantics: Assigns debug name to an ID
+    Operands:
+      [0] %v - Variable reference: v
+      [1] v - Identifier: v
+
+  Line 14: OpDecorate
+    Semantics: Decoration
+    Operands:
+      [0] %outColor - Variable reference: outColor
+      [1] Location - Identifier: Location
+      [2] 0 - Integer value
+
+  Line 15: OpDecorate
+    Semantics: Decoration
+    Operands:
+      [0] %inPosition - Variable reference: inPosition
+      [1] Location - Identifier: Location
+      [2] 0 - Integer value
+
+  Line 18: %void (%void) = OpTypeVoid
+    Semantics: Defines void type
+
+  Line 19: %float (%float) = OpTypeFloat
+    Semantics: Defines floating-point type
+    Operands:
+      [0] 32 - Integer value
+
+  Line 20: %v4float (%v4float) = OpTypeVector
+    Semantics: Defines vector type
+    Operands:
+      [0] %float - Type reference: %float
+      [1] 4 - Integer value
+
+  Line 21: %mat4 (%mat4) = OpTypeMatrix
+    Semantics: Defines matrix type
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] 4 - Integer value
+
+  Line 22: %uint (%uint) = OpTypeInt
+    Semantics: Defines integer type
+    Operands:
+      [0] 32 - Integer value
+      [1] 0 - Integer value
+
+  Line 23: %int (%int) = OpTypeInt
+    Semantics: Defines integer type
+    Operands:
+      [0] 32 - Integer value
+      [1] 1 - Integer value
+
+  Line 26: %void_fn (%void_fn) = OpTypeFunction
+    Semantics: Defines function type
+    Operands:
+      [0] %void - Type reference: %void
+
+  Line 29: %float_0 (%float_0) = OpConstant
+    Semantics: Defines constant
+    Operands:
+      [0] %float - Type reference: %float
+      [1] 0 - Floating-point value
+
+  Line 30: %float_1 (%float_1) = OpConstant
+    Semantics: Defines constant
+    Operands:
+      [0] %float - Type reference: %float
+      [1] 1 - Floating-point value
+
+  Line 31: %float_2 (%float_2) = OpConstant
+    Semantics: Defines constant
+    Operands:
+      [0] %float - Type reference: %float
+      [1] 2 - Floating-point value
+
+  Line 34: %MVP (%MVP) = OpVariable
+    Semantics: Declares variable
+    Operands:
+      [0] %mat4 - Type reference: %mat4
+      [1] Uniform - Storage class: Uniform memory (GPU read-only)
+
+  Line 37: %inPosition (inPosition (%inPosition)) = OpVariable
+    Semantics: Declares variable
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] Input - Storage class: Input memory (shader input)
+
+  Line 38: %outColor (outColor (%outColor)) = OpVariable
+    Semantics: Declares variable
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] Output - Storage class: Output memory (shader output)
+
+  Line 41: %main (main (%main)) = OpFunction
+    Semantics: Function definition start
+    Operands:
+      [0] %void - Type reference: %void
+      [1] None - Identifier: None
+      [2] %void_fn - Type reference: %void_fn
+
+  Line 42: %label (%label) = OpLabel
+    Semantics: Basic block label
+
+  Line 43: %v (v (%v)) = OpVariable
+    Semantics: Declares variable
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] Function - Storage class: Function-local variable
+
+  Line 46: %pos (%pos) = OpLoad
+    Semantics: Loads from memory
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] %inPosition - Variable reference: inPosition
+
+  Line 49: %v2 (%v2) = OpFMul
+    Semantics: Floating-point multiplication
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] %pos - ID reference: %pos
+      [2] %float_2 - ID reference: %float_2
+
+  Line 52: OpStore
+    Semantics: Stores to memory
+    Operands:
+      [0] %outColor - Variable reference: outColor
+      [1] %v2 - ID reference: %v2
+
+  Line 55: OpReturn
+    Semantics: Returns from function
+
+  Line 56: OpFunctionEnd
+    Semantics: Function definition end
+
+  Line 59: %lighting_fn (%lighting_fn) = OpTypeFunction
+    Semantics: Defines function type
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] %v4float - Type reference: %v4float
+
+  Line 60: %lighting (%lighting) = OpFunction
+    Semantics: Function definition start
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] None - Identifier: None
+      [2] %lighting_fn - Type reference: %lighting_fn
+      [3] %light_input - ID reference: %light_input
+
+  Line 61: %light_param (%light_param) = OpFunctionParameter
+    Semantics: Function parameter declaration
+    Operands:
+      [0] %v4float - Type reference: %v4float
+
+  Line 62: %light_label (%light_label) = OpLabel
+    Semantics: Basic block label
+
+  Line 63: %light_result (%light_result) = OpVariable
+    Semantics: Declares variable
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] Function - Storage class: Function-local variable
+
+  Line 66: %light_loaded (%light_loaded) = OpLoad
+    Semantics: Loads from memory
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] %light_param - ID reference: %light_param
+
+  Line 67: %ambient (%ambient) = OpFMul
+    Semantics: Floating-point multiplication
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] %light_loaded - ID reference: %light_loaded
+      [2] %float_0 - ID reference: %float_0
+
+  Line 68: OpStore
+    Semantics: Stores to memory
+    Operands:
+      [0] %light_result - Variable reference: %light_result
+      [1] %ambient - ID reference: %ambient
+
+  Line 70: %light_return (%light_return) = OpLoad
+    Semantics: Loads from memory
+    Operands:
+      [0] %v4float - Type reference: %v4float
+      [1] %light_result - Variable reference: %light_result
+
+  Line 71: OpReturnValue
+    Semantics: Returns with value
+    Operands:
+      [0] %light_return - ID reference: %light_return
+
+  Line 72: OpFunctionEnd
+    Semantics: Function definition end
+
+
+[Module Analysis]
+  Shader Type: Vertex Shader
+  Main Features: Floating-point arithmetic, Memory read, Memory write
+  Resources Used: Input variable, Output variable, Uniform buffer
+  Data Types: Integer, Matrix, Single-precision float (F32), Vector
+  Entry Point: main
+
+  Description: This is a Vertex Shader, performing floating-point arithmetic, including memory read/write operations.
+
